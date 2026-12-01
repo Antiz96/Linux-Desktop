@@ -103,6 +103,10 @@ vim /etc/pacman.conf # Enable the "Color", "VerbosePkgLists" and "ParallelDownlo
 > ParallelDownloads = 10  
 > [...]
 
+```bash
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/pacman-mirrorlist -o /etc/pacman.d/mirrorlist
+```
+
 ### Language/Region configuration
 
 ```bash

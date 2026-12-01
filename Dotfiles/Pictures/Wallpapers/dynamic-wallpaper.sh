@@ -12,6 +12,4 @@ else
 	time="night"
 fi
 
-killall swaybg || true
-
-swaybg --output "*" --image "${HOME}/Pictures/wallpapers/island-${time}.jpg" --mode fill &
+noctalia msg wallpaper-set "${HOME}/Pictures/Wallpapers/island-${time}.jpg"
