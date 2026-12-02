@@ -18,6 +18,9 @@ thickness = 25
 connect_when_enabled = true
 connection_notifications = true
 
+[brightness]
+enable_ddcutil = true
+
 [calendar]
 
 [control_center]
@@ -92,7 +95,7 @@ wallpaper = "/home/antiz/Pictures/Shell/lock.png"
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2" ]
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "lockscreen-login-box@eDP-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -121,48 +124,48 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "
         show_caps_lock = true
         show_keyboard_layout = false
         show_login_button = true
-        show_media = true
-        show_media_controls = true
+        show_media = false
+        show_media_controls = false
         show_password_reveal = false
-        show_session_buttons = true
+        show_session_buttons = false
         show_unlock_hint = false
-        show_weather = true
+        show_weather = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 540.0
-    cy = 1738.0
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 1017.0
     enabled = false
     output = "DP-2"
-    placement_height = 1920.0
-    placement_width = 1080.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
         background_color = "surface_container"
-        background_opacity = 0.88
+        background_opacity = 0.5
         background_radius = 12.0
         center_password_text = false
-        input_opacity = 1.0
+        input_opacity = 0.5
         input_radius = 6.0
-        layout = "regular"
+        layout = "compact"
         show_caps_lock = true
-        show_keyboard_layout = true
+        show_keyboard_layout = false
         show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
+        show_media = false
+        show_media_controls = false
+        show_password_reveal = false
+        show_session_buttons = false
+        show_unlock_hint = false
+        show_weather = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 196.0
-    box_width = 810.0
+    box_height = 70.0
+    box_width = 400.0
     cx = 960.0
-    cy = 898.0
+    cy = 1017.0
     enabled = false
     output = "HDMI-A-1"
     placement_height = 1080.0
@@ -172,21 +175,50 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         background_color = "surface_container"
-        background_opacity = 0.88
+        background_opacity = 0.5
         background_radius = 12.0
         center_password_text = false
-        input_opacity = 1.0
+        input_opacity = 0.5
         input_radius = 6.0
-        layout = "regular"
+        layout = "compact"
         show_caps_lock = true
-        show_keyboard_layout = true
+        show_keyboard_layout = false
         show_login_button = true
-        show_media = true
-        show_media_controls = true
-        show_password_reveal = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
+        show_media = false
+        show_media_controls = false
+        show_password_reveal = false
+        show_session_buttons = false
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 1280.0
+    cy = 1520.0
+    output = "eDP-1"
+    placement_height = 1600.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.5
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 0.5
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = false
+        show_login_button = true
+        show_media = false
+        show_media_controls = false
+        show_password_reveal = false
+        show_session_buttons = false
+        show_unlock_hint = false
+        show_weather = false
 
 [nightlight]
 enabled = true
