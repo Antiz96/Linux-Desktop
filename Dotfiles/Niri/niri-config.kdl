@@ -52,19 +52,11 @@ layout {
 }
 
 // Autostart config
-spawn-at-startup "nwg-panel"
-spawn-at-startup "swaync"
-spawn-at-startup "nm-applet"
-spawn-at-startup "blueman-applet"
+spawn-at-startup "noctalia"
 spawn-sh-at-startup "oniri --tiling-layout --reclaim-space"
-spawn-sh-at-startup "~/Documents/Scripts/dynamic-wallpaper.sh"
-spawn-sh-at-startup "~/Documents/Scripts/swayidle.sh"
 spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-sh-at-startup "sleep 3 && arch-update --tray"
 spawn-sh-at-startup "sleep 3 && lungo"
-spawn-sh-at-startup "gammastep-indicator -l 49.443232:1.099971"
-spawn-sh-at-startup "playerctld daemon"
-spawn-sh-at-startup "wl-clip-persist --clipboard regular"
 
 // Disable help menu at startup
 hotkey-overlay {
@@ -84,6 +76,12 @@ prefer-no-csd
 // Path for screenshots
 screenshot-path "~/Downloads/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 
+// Rounded corners
+window-rule {
+  geometry-corner-radius 5
+  clip-to-geometry true
+}
+
 // Open the Librewolf picture-in-picture player as floating by default
 window-rule {
     match app-id=r#"librewolf$"# title="^Picture-in-Picture$"
@@ -98,23 +96,22 @@ window-rule {
 
 // Key bindings
 binds {
-    Mod+T { spawn "xfce4-terminal"; }
-    Mod+E { spawn "thunar"; }
+    Mod+T { spawn "alacritty"; }
+    Mod+E { spawn "luciole"; }
     Mod+N { spawn "mousepad"; }
-    Mod+C { spawn "gnome-calculator"; }
     Mod+B { spawn "librewolf"; }
-    Mod+P { screenshot; }
-    Mod+A { spawn-sh "rofi -show drun -show-icons"; }
-    Mod+M { spawn-sh "xfce4-terminal -e manora"; }
-    Mod+L { spawn-sh "swaylock -feti ~/Pictures/Niri/lock.png -s fill"; }
-    Mod+Escape { spawn-sh "~/Documents/Scripts/power-menu.sh"; }
+    Mod+P { spawn-sh "noctalia msg screenshot-region"; }
+    Mod+A { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+M { spawn-sh "alacritty -e manora"; }
+    Mod+L { spawn-sh "noctalia msg session lock"; }
+    Mod+Escape { spawn-sh "noctalia msg panel-toggle session"; }
 
-    F7 { spawn-sh "playerctl previous"; }
-    F8 { spawn-sh "playerctl play-pause"; }
-    F9 { spawn-sh "playerctl next"; }
-    F10 { spawn-sh "pactl set-sink-mute @DEFAULT_SINK@ toggle"; }
-    F11 { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ -5%"; }
-    F12 { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }
+    F7 { spawn-sh "noctalia msg media previous"; }
+    F8 { spawn-sh "noctalia msg media toggle"; }
+    F9 { spawn-sh "noctalia msg media next"; }
+    F10 { spawn-sh "noctalia msg volume-mute"; }
+    F11 { spawn-sh "noctalia msg volume-down"; }
+    F12 { spawn-sh "noctalia msg volume-up"; }
 
     Mod+Tab repeat=false { toggle-overview; }
     Mod+D repeat=false { close-window; }

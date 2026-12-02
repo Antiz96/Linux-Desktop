@@ -6,12 +6,12 @@
 sudo pacman -S mesa # install `nvidia` instead of `mesa` if you have an Nvidia GPU.
 ```
 
-## Install Niri
+## Install base set of packages
 
-Niri with a few additional packages for a base system according to my personal preferences.
+Niri with a few additional packages for a base / minimal system according to my personal preferences.
 
 ```bash
-sudo pacman -S niri xfce4-terminal polkit-gnome pipewire pipewire-audio pipewire-pulse thunar thunar-archive-plugin engrampa gvfs xdg-user-dirs mousepad ristretto rofi swaync nwg-look network-manager-applet nwg-panel blueman gammastep openssh swaybg swayidle swaylock playerctl wl-clipboard xdg-desktop-portal-gtk xdg-desktop-portal-wlr
+sudo pacman -S niri noctalia alacritty polkit-gnome pipewire pipewire-audio pipewire-pulse luciole mousepad oculante gvfs librewolf xdg-user-dirs xdg-desktop-portal-gtk xdg-desktop-portal-wlr
 ```
 
 ### Auto start Niri when logging on TTY1
@@ -32,10 +32,13 @@ if [ -z "${WAYLAND_DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
 fi
 ```
 
-### Download Niri config
+### Download Niri and Noctalia config
 
 ```bash
-mkdir -p ~/.config/niri && curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/niri-config.kdl -o ~/.config/niri/config.kdl
+mkdir -p ~/.config/niri
+mkdir -p ~/.config/noctalia
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/niri-config.kdl -o ~/.config/niri/config.kdl
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/noctalia-config.toml -o ~/.config/noctalia/config.toml
 ```
 
 ## Reboot (should start Niri automatically after logging)
@@ -84,44 +87,6 @@ sudo systemctl enable --now bluetooth
 systemctl --user enable --now mpris-proxy.service
 ```
 
-### Auto-switch sound source to connected Bluetooth device
-
-```bash
-mkdir -p ~/.config/pipewire/pipewire-pulse.conf.d/
-vim ~/.config/pipewire/pipewire-pulse.conf.d/switch-on-connect.conf
-```
-
-```text
-pulse.cmd = [
-    { cmd = "load-module" args = "module-always-sink" flags = [ ] }
-    { cmd = "load-module" args = "module-switch-on-connect" }
-]
-```
-
-### Disable PipeWire HSP/HFP profile
-
-Since wireplumber 0.5, some applications are triggering an audio profile switch for bluetooth headsets from A2DP profile to HSP/HFP profile, which results in a bad audio quality.  
-Most of the time, the audio profile is switched back to A2DP automatically after a few seconds but that's not always the case.
-
-As I don't intend to ever use the built-in microphone of my headset (since I have a separate one), I just disable the HSP/HFP profile altogether as a workaround (be aware that the HSP profile is required to make headsets' built-in microphones working):
-
-```bash
-mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
-vim ~/.config/wireplumber/wireplumber.conf.d/disable-hsp-hfp-profile.conf
-```
-
-```text
-wireplumber.settings = {
-  bluetooth.autoswitch-to-headset-profile = false
-}
-
-monitor.bluez.properties = {
-  bluez5.roles = [ a2dp_sink a2dp_source ]
-}
-```
-
-See <https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/634> & <https://wiki.archlinux.org/title/Bluetooth_headset#Disable_PipeWire_HSP/HFP_profile> for more details.
-
 ## Mount secondary / data disk in fstab (if needed)
 
 ```bash
@@ -145,10 +110,12 @@ sudo systemctl daemon-reload
 - Main packages:
 
 ```bash
-sudo pacman -S abuild ansible atools-go capitaine-cursors ccid chipass discord distrobox fastfetch firefoxpwa firejail gnome-calculator htop librewolf lungo manora mpv noto-fonts-emoji oniri orchis-theme plocate podman powerline-fonts rsync rust steam systray-x tela-circle-icon-theme-blue thunderbird tmux otf-font-awesome vim-devicons vim-nerdtree virt-viewer wireguard-tools wl-clip-persist xwayland-satellite yubico-piv-tool zathura zathura-pdf-poppler
-paru -S arch-update nerdtree-git-plugin-git onlyoffice-bin ventoy-bin
+sudo pacman -S abuild ansible atools-go capitaine-cursors ccid chipass discord distrobox fastfetch firefoxpwa firejail htop librewolf lungo manora mpv noto-fonts-emoji oniri openssh orchis-theme plocate podman powerline-fonts rsync rust steam systray-x tela-circle-icon-theme-blue thunderbird tmux vim-devicons vim-nerdtree virt-viewer wireguard-tools xwayland-satellite yubico-piv-tool wl-clipboard
+paru -S arch-update nerdtree-git-plugin-git
 sudo pacman -S --asdeps gnu-free-fonts nvchecker python-jq python-packaging systemd-resolvconf ttf-dejavu ttf-nerd-fonts-symbols xdg-utils # Optional dependencies I need for the above packages
+sudo pacman -S --asdeps nwg-look # Install nwg-look as a dependency so that it's considered an orphan right away, there's no need to keep it installed once my themes are set.
 arch-update --check --enable
+xdg-mime default librewolf.desktop application/pdf
 systemctl --user enable --now ssh-agent.service
 sudo systemctl enable --now pcscd
 ```
@@ -156,12 +123,12 @@ sudo systemctl enable --now pcscd
 - Laptop only packages:
 
 ```bash
-sudo pacman -S nwg-displays
+sudo pacman -S ddcutil upower nwg-displays
 ```
 
 ## Setup keyd (if needed)
 
-`keyd` is a key remapping daemon I use on devices where the keyboard lacks keys I need or if they are not placed like I'm used to (which is usually the case on laptops). Here's how I remap the `sysrq` and `pause` keys (key names can be obtained via the `sudo keyd monitor` command) to act like the `home` and `end` keys respectively for instance:
+`keyd` is a key remapping daemon I use on devices where the keyboard lacks keys I need or if they are not placed like I'm used to (which is usually the case on laptops and custom keyboards). Here's how I remap keys for my custom keyboard for instance (keyboard input names can be obtained by running `sudo keyd monitor` and available keys for remapping can be obtained by running `keyd list-keys`):
 
 ```bash
 sudo pacman -S keyd
@@ -176,11 +143,13 @@ sudoedit /etc/keyd/default.conf
 
 [main]
 
-sysrq = home
+scrolllock = home
 pause = end
+compose = 102nd
 ```
 
 ```bash
+keyd check
 sudo keyd reload
 ```
 
@@ -196,48 +165,31 @@ git clone https://github.com/speedenator/agnoster-bash.git .bash/themes/agnoster
 
 ## Dotfiles
 
-- Niri / Shell scripts
+- Shell Pictures
 
 ```bash
-mkdir -p ~/Pictures/Niri
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/lock.png -o ~/Pictures/Niri/lock.png
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/shutdown.svg -o ~/Pictures/Niri/shutdown.svg
-
-mkdir -p ~/Documents/Scripts
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/power-menu.sh -o ~/Documents/Scripts/power-menu.sh
-chmod +x ~/Documents/Scripts/power-menu.sh
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/swayidle.sh -o ~/Documents/Scripts/swayidle.sh
-chmod +x ~/Documents/Scripts/swayidle.sh
+mkdir -p ~/Pictures/Shell
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Shell/lock.png -o ~/Pictures/Shell/lock.png
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Shell/Arch_Panel.svg -o ~/Pictures/Shell/Arch_Panel.svg
 ```
 
-- Dynamic wallpaper script and systemd units
+- Wallpapers
 
 ```bash
-mkdir -p ~/Pictures/wallpapers
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/island-morning.jpg -o ~/Pictures/wallpapers/island-morning.jpg
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/island-day.jpg -o ~/Pictures/wallpapers/island-day.jpg
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/island-evening.jpg -o ~/Pictures/wallpapers/island-evening.jpg
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/island-night.jpg -o ~/Pictures/wallpapers/island-night.jpg
+mkdir -p ~/Pictures/Wallpapers
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/island-morning.jpg -o ~/Pictures/Wallpapers/island-morning.jpg
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/island-day.jpg -o ~/Pictures/Wallpapers/island-day.jpg
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/island-evening.jpg -o ~/Pictures/Wallpapers/island-evening.jpg
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/island-night.jpg -o ~/Pictures/Wallpapers/island-night.jpg
 
 mkdir -p ~/Documents/Scripts
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/dynamic-wallpaper.sh -o ~/Documents/Scripts/dynamic-wallpaper.sh
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/dynamic-wallpaper.sh -o ~/Documents/Scripts/dynamic-wallpaper.sh
 chmod +x ~/Documents/Scripts/dynamic-wallpaper.sh
 
 mkdir -p ~/.config/systemd/user
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/dynamic-wallpaper.service -o ~/.config/systemd/user/dynamic-wallpaper.service
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Wallpapers/dynamic-wallpaper.timer -o ~/.config/systemd/user/dynamic-wallpaper.timer
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/dynamic-wallpaper.service -o ~/.config/systemd/user/dynamic-wallpaper.service
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Pictures/Wallpapers/dynamic-wallpaper.timer -o ~/.config/systemd/user/dynamic-wallpaper.timer
 systemctl --user enable --now dynamic-wallpaper.timer
-```
-
-- Nwg-panel config and resources
-
-```bash
-mkdir -p ~/.config/nwg-panel
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/nwg-panel-config -o ~/.config/nwg-panel/config
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/nwg-panel-style.css -o ~/.config/nwg-panel/style.css
-
-mkdir -p ~/Pictures/nwg-panel
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/Arch_Panel.svg -o ~/Pictures/nwg-panel/Arch_Panel.svg
 ```
 
 - Tmux config
@@ -259,21 +211,6 @@ curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Gener
 ```bash
 mkdir -p ~/.config/mpv/
 curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/mpv.conf -o ~/.config/mpv/mpv.conf
-```
-
-- Zathura config
-
-```bash
-mkdir -p ~/.config/zathura/
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/zathurarc -o ~/.config/zathura/zathurarc
-xdg-mime default org.pwmt.zathura.desktop application/pdf
-```
-
-- Swaync config
-
-```bash
-mkdir -p ~/.config/swaync/
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Niri/swaync_style.css -o ~/.config/swaync/style.css
 ```
 
 - GNUPG config
@@ -305,21 +242,12 @@ curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Gener
 curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/gitconfig-arch -o ~/.gitconfig-arch
 ```
 
-- XFCE Terminal config
+- Alacritty config
 
 ```bash
-mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/xfce4-terminal.xml -o ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
-```
-
-- Rofi config
-
-```bash
-mkdir -p ~/.config/rofi/
-curl https://raw.githubusercontent.com/newmanls/rofi-themes-collection/master/themes/spotlight-dark.rasi -o ~/.config/rofi/spotlight-dark.rasi
-sed -i s/border-radius:\ \ 8/border-radius:\ \ 0/ ~/.config/rofi/spotlight-dark.rasi
-sed -i "/\bplaceholder\b/d" ~/.config/rofi/spotlight-dark.rasi
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/rofi-config -o ~/.config/rofi/config.rasi
+mkdir -p ~/.config/alacritty
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/alacritty.toml -o ~/.config/alacritty/alacritty.toml
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/xdg-terminals.list -o ~/.config/xdg-terminals.list
 ```
 
 - Thunderbird Exec override (for systray-x minimize to tray support on Wayland):
@@ -329,12 +257,6 @@ cp /usr/share/applications/org.mozilla.Thunderbird.desktop ~/.local/share/applic
 sed -i 's|Exec=thunderbird %u|Exec=env MOZ_ENABLE_WAYLAND=0 thunderbird %u|' ~/.local/share/applications/org.mozilla.Thunderbird.desktop
 ```
 
-- Pacman mirrorlist
-
-```bash
-sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/pacman-mirrorlist -o /etc/pacman.d/mirrorlist
-```
-
 - Firejail config and resources
 
 ```bash
@@ -342,10 +264,9 @@ sudo mkdir -p /etc/pacman.d/hooks
 sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firejail/firejail.hook -o /etc/pacman.d/hooks/firejail.hook
 
 mkdir -p ~/.config/firejail
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firejail/ristretto.local -o ~/.config/firejail/ristretto.local
 curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firejail/ssh.local -o ~/.config/firejail/ssh.local
-curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firejail/zathura.local -o ~/.config/firejail/zathura.local
 curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firejail/steam.local -o ~/.config/firejail/steam.local
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firejail/librewolf.local -o ~/.config/firejail/librewolf.local
 
 sudo sed -i "s/#\ browser-allow-drm\ no/browser-allow-drm\ yes/g" /etc/firejail/firejail.config
 sudo sed -i "s/#\ arg-max-count\ 128/arg-max-count\ 512/g" /etc/firejail/firejail.config
@@ -359,11 +280,11 @@ sudo firecfg
 
 ```bash
 sudo mkdir -p /usr/local/bin
-sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/system-backup.sh -o /usr/local/bin/system-backup
+sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Backup/system-backup.sh -o /usr/local/bin/system-backup
 sudo chmod +x /usr/local/bin/system-backup
 
-sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/system-backup.service -o /etc/systemd/system/system-backup.service
-sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/system-backup.timer -o /etc/systemd/system/system-backup.timer
+sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Backup/system-backup.service -o /etc/systemd/system/system-backup.service
+sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Backup/system-backup.timer -o /etc/systemd/system/system-backup.timer
 sudo systemctl enable --now system-backup.timer
 ```
 

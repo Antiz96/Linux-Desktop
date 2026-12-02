@@ -1,0 +1,377 @@
+[audio]
+enable_sounds = false
+
+[bar.default]
+background_opacity = 0.0
+compositor_blur = false
+end = [ "tray", "bluetooth", "network", "notifications", "volume", "brightness", "battery", "session" ]
+margin_ends = 5
+padding = 1
+radius = 0
+start = [ "launcher", "workspaces", "taskbar" ]
+thickness = 25
+
+    [bar.default.dead_zone.actions]
+    left = "panel-toggle control-center home"
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[calendar]
+
+[control_center]
+hidden_tabs = [ "system", "power", "weather", "screen-time" ]
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [control_center.media]
+    show_visualizer = false
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "media"
+
+    [[control_center.shortcuts]]
+    type = "session"
+
+[desktop_widgets]
+enabled = false
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 1800.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 905.0
+
+[location]
+custom_schedule = true
+sunrise = "08:30"
+sunset = "22:30"
+
+[lockscreen]
+blur_intensity = 0.0
+fingerprint = false
+transition = [ "zoom" ]
+transition_duration = 500
+wallpaper = "/home/antiz/Pictures/Shell/lock.png"
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 1017.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.5
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 0.5
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = false
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 540.0
+    cy = 1738.0
+    enabled = false
+    output = "DP-2"
+    placement_height = 1920.0
+    placement_width = 1080.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    enabled = false
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+temperature_day = 10000
+temperature_night = 4500
+
+[notification]
+keep_dismissed_in_history = false
+
+[osd]
+enabled = false
+
+[shell]
+clipboard_enabled = false
+show_close_buttons = false
+
+    [shell.animation]
+    speed = 1.5000000223517418
+
+    [shell.launcher]
+    app_grid = true
+    fetch_exchange_rates = false
+    show_session_button = false
+    show_settings_button = false
+    sort_by_usage = false
+    track_usage = false
+
+    [shell.panel]
+    control_center_placement = "floating"
+    launcher_position = "auto"
+    open_near_click_control_center = true
+    open_near_click_launcher = true
+    open_near_click_session = true
+    session_placement = "floating"
+
+    [shell.screenshot]
+    directory = "/home/antiz/Downloads"
+    region_modifier = "super"
+    remember_last_region = true
+
+    [shell.session]
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "F1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = true
+        label = "Suspend"
+        shortcut = "F2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "systemctl soft-reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "reboot"
+        label = "Soft Reboot"
+        shortcut = "F3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "F4"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "F5"
+        variant = "default"
+
+[system.monitor]
+enabled = false
+
+[theme]
+community_palette = "Oxocarbon"
+mode = "dark"
+shell_mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-rainbow"
+
+[wallpaper]
+transition = [ "fade" ]
+
+    [wallpaper.default]
+    path = "/home/antiz/Pictures/Wallpapers/island-day.jpg"
+
+    [wallpaper.last]
+    path = "/home/antiz/Pictures/Wallpapers/island-day.jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/antiz/Pictures/Wallpapers/island-day.jpg"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/antiz/Pictures/Wallpapers/island-day.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/antiz/Pictures/Wallpapers/island-day.jpg"
+
+[widget.active_window]
+display = "icon_only"
+
+[widget.battery]
+color = "#FFFFFF"
+
+    [widget.battery.actions]
+    middle = "none"
+
+[widget.bluetooth]
+color = "#FFFFFF"
+
+    [widget.bluetooth.actions]
+    middle = "none"
+
+[widget.brightness]
+color = "#FFFFFF"
+show_label = false
+
+    [widget.brightness.actions]
+    middle = "none"
+
+[widget.clock]
+color = "#FFFFFF"
+format = "{:%a %d %b  %H:%M}"
+
+    [widget.clock.actions]
+    middle = "none"
+
+[widget.launcher]
+custom_image = "/home/antiz/Pictures/Shell/Arch_Panel.svg"
+
+    [widget.launcher.actions]
+    middle = "none"
+
+[widget.network]
+color = "#FFFFFF"
+show_label = false
+
+    [widget.network.actions]
+    middle = "none"
+
+[widget.notifications]
+color = "#FFFFFF"
+
+    [widget.notifications.actions]
+    middle = "none"
+
+[widget.session]
+color = "#FFFFFF"
+
+    [widget.session.actions]
+    middle = "none"
+
+[widget.taskbar]
+inactive_opacity = 0.5
+show_active_indicator = false
+workspace_group_capsule = false
+
+[widget.tray]
+hide_passive = false
+
+    [widget.tray.actions]
+    middle = "none"
+
+[widget.volume]
+color = "#FFFFFF"
+show_label = false
+
+    [widget.volume.actions]
+    middle = "none"
+
+[widget.workspaces]
+focused_color = "secondary"
+focused_output_only = true
+
+    [widget.workspaces.actions]
+    middle = "none"
