@@ -21,7 +21,7 @@ connection_notifications = true
 [calendar]
 
 [control_center]
-hidden_tabs = [ "system", "power", "weather", "screen-time" ]
+hidden_tabs = [ "system", "weather", "screen-time" ]
 
     [control_center.calendar]
     show_events_card = false

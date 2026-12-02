@@ -123,7 +123,8 @@ sudo systemctl enable --now pcscd
 - Laptop only packages:
 
 ```bash
-sudo pacman -S ddcutil upower nwg-displays
+sudo pacman -S ddcutil upower power-profiles-daemon nwg-displays
+sudo systemctl enable --now upower.service power-profiles-daemon.service
 ```
 
 ## Setup keyd (if needed)
