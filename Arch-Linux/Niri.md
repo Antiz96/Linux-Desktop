@@ -101,7 +101,7 @@ sudo vim /etc/fstab
 ```bash
 sudo mkdir /data
 sudo chown antiz: /data
-sudo chmod 755 /data
+sudo chmod 750 /data
 sudo mount -a
 sudo systemctl daemon-reload
 ```
