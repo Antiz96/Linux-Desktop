@@ -95,7 +95,12 @@ wallpaper = "/home/antiz/Pictures/Shell/lock.png"
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "lockscreen-login-box@eDP-1" ]
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@eDP-1"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -134,12 +139,12 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
     box_height = 70.0
     box_width = 400.0
-    cx = 960.0
-    cy = 1017.0
+    cx = 540.0
+    cy = 1808.0
     enabled = false
     output = "DP-2"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1920.0
+    placement_width = 1080.0
     rotation = 0.0
     type = "login_box"
 
@@ -194,11 +199,11 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 70.0
     box_width = 400.0
-    cx = 1280.0
-    cy = 1520.0
+    cx = 960.0
+    cy = 1017.0
     output = "eDP-1"
-    placement_height = 1600.0
-    placement_width = 2560.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
