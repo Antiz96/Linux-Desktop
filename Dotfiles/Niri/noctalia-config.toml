@@ -339,19 +339,23 @@ display = "icon_only"
 
 [widget.battery]
 color = "#FFFFFF"
+peek = true
 
     [widget.battery.actions]
     middle = "none"
 
 [widget.bluetooth]
 color = "#FFFFFF"
+peek = true
+show_label = true
 
     [widget.bluetooth.actions]
     middle = "none"
 
 [widget.brightness]
 color = "#FFFFFF"
-show_label = false
+peek = true
+show_label = true
 
     [widget.brightness.actions]
     middle = "none"
@@ -401,7 +405,8 @@ hide_passive = false
 
 [widget.volume]
 color = "#FFFFFF"
-show_label = false
+peek = true
+show_label = true
 
     [widget.volume.actions]
     middle = "none"
