@@ -255,6 +255,7 @@ curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Gener
 - Thunderbird Exec override (for systray-x minimize to tray support on Wayland):
 
 ```bash
+mkdir -p ~/.local/share/applications
 cp /usr/share/applications/org.mozilla.Thunderbird.desktop ~/.local/share/applications/org.mozilla.Thunderbird.desktop
 sed -i 's|Exec=thunderbird %u|Exec=env MOZ_ENABLE_WAYLAND=0 thunderbird %u|' ~/.local/share/applications/org.mozilla.Thunderbird.desktop
 ```
