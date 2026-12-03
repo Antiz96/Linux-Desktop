@@ -369,6 +369,12 @@ sudo systemctl enable --now fstrim.timer
 sudo timedatectl set-ntp true
 ```
 
+## Set systemd-resolved stub
+
+```bash
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf # Symlink /etc/resolv.conf to systemd-resolved stub
+```
+
 ## Setup Secure Boot
 
 Secure Boot adds an additional layer of security by maintaining a cryptographically signed list of binaries authorized to be booted. It basically helps in improving the confidence that the machine core boot components such as the boot-loader, kernel / kernel cmdline and initramfs (when using UKI) have not been tampered with (more info in the related [Arch Wiki page](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot)).
