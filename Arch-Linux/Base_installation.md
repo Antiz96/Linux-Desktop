@@ -372,7 +372,7 @@ sudo timedatectl set-ntp true
 ## Set systemd-resolved stub
 
 ```bash
-ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf # Symlink /etc/resolv.conf to systemd-resolved stub
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf # Symlink /etc/resolv.conf to systemd-resolved stub
 ```
 
 ## Setup Secure Boot
