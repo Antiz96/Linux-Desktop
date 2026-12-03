@@ -63,7 +63,8 @@ git clone https://aur.archlinux.org/paru.git
 cd paru
 pkgctl build
 sudo pacman -U paru-!(*debug*).pkg.tar.zst
-mkdir -p ~/.config/paru/ && curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/paru.conf -o ~/.config/paru/paru.conf
+mkdir -p ~/.config/paru/
+curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/General/paru.conf -o ~/.config/paru/paru.conf
 ```
 
 ## Enable multilib repo in pacman.conf (needed for Steam)
@@ -272,7 +273,8 @@ curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/Firej
 sudo sed -i "s/#\ browser-allow-drm\ no/browser-allow-drm\ yes/g" /etc/firejail/firejail.config
 sudo sed -i "s/#\ arg-max-count\ 128/arg-max-count\ 512/g" /etc/firejail/firejail.config
 sudo sed -i "s/#\ force-nonewprivs\ no/force-nonewprivs\ yes/g" /etc/firejail/firejail.config
-whoami | sudo tee /etc/firejail/firejail.users && sudo apparmor_parser -r /etc/apparmor.d/firejail-default
+whoami | sudo tee /etc/firejail/firejail.users
+sudo apparmor_parser -r /etc/apparmor.d/firejail-default
 
 sudo firecfg
 ```
