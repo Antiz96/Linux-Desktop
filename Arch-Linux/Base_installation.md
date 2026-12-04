@@ -291,6 +291,7 @@ systemctl enable systemd-boot-update.service
 
 ```bash
 pacman -S networkmanager # Install NetworkManager to manage my network connection
+sed -i '/^\[Resolve\]/a DNS=\nFallbackDNS=' /etc/systemd/resolved.conf
 systemctl enable NetworkManager systemd-resolved # Autostart NetworkManager and systemd-resolved at boot
 ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf # Symlink /etc/resolv.conf to systemd-resolved stub
 ```
