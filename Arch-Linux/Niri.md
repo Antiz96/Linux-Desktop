@@ -111,7 +111,7 @@ sudo systemctl daemon-reload
 - Main packages:
 
 ```bash
-sudo pacman -S --asexplicit abuild ansible atools-go capitaine-cursors ccid chipass discord distrobox fastfetch firefoxpwa firejail htop lungo manora mpv noto-fonts-emoji oniri openssh orchis-theme plocate podman powerline-fonts rsync rust steam systray-x tela-circle-icon-theme-blue thunderbird tmux vim-devicons vim-nerdtree virt-viewer wireguard-tools xwayland-satellite yubico-piv-tool wl-clipboard
+sudo pacman -S --asexplicit abuild ansible atools-go capitaine-cursors ccid chipass discord distrobox fastfetch firefoxpwa firejail htop lungo manora mpv noto-fonts-emoji oniri openssh orchis-theme plocate podman powerline-fonts rsync rust steam systray-x tela-circle-icon-theme-blue thunderbird tmux vim-devicons vim-nerdtree virt-viewer wireguard-tools xdg-terminal-exec xwayland-satellite yubico-piv-tool wl-clipboard
 paru -S arch-update nerdtree-git-plugin-git
 sudo pacman -S --asdeps gnu-free-fonts nvchecker python-jq python-packaging systemd-resolvconf ttf-dejavu ttf-nerd-fonts-symbols xdg-utils # Optional dependencies I need for the above packages
 sudo pacman -S --asdeps nwg-look # Install nwg-look as a dependency so that it's considered an orphan right away, there's no need to keep it installed once my themes are set.
