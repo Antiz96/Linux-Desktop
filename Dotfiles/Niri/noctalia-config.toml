@@ -232,6 +232,7 @@ temperature_night = 4500
 
 [notification]
 keep_dismissed_in_history = false
+show_app_name = false
 
 [osd]
 enabled = false
