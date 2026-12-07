@@ -88,6 +88,44 @@ sudo systemctl enable --now bluetooth
 systemctl --user enable --now mpris-proxy.service
 ```
 
+### Auto-switch sound source to connected Bluetooth device
+
+```bash
+mkdir -p ~/.config/pipewire/pipewire-pulse.conf.d/
+vim ~/.config/pipewire/pipewire-pulse.conf.d/switch-on-connect.conf
+```
+
+```text
+pulse.cmd = [
+    { cmd = "load-module" args = "module-always-sink" flags = [ ] }
+    { cmd = "load-module" args = "module-switch-on-connect" }
+]
+```
+
+### Disable PipeWire HSP/HFP profile
+
+Since wireplumber 0.5, some applications are triggering an audio profile switch for bluetooth headsets from A2DP profile to HSP/HFP profile, which results in a bad audio quality.  
+Most of the time, the audio profile is switched back to A2DP automatically after a few seconds but that's not always the case.
+
+As I don't intend to ever use the built-in microphone of my headset (since I have a separate one), I just disable the HSP/HFP profile altogether as a workaround (be aware that the HSP profile is required to make headsets' built-in microphones working):
+
+```bash
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d/
+vim ~/.config/wireplumber/wireplumber.conf.d/disable-hsp-hfp-profile.conf
+```
+
+```text
+wireplumber.settings = {
+  bluetooth.autoswitch-to-headset-profile = false
+}
+
+monitor.bluez.properties = {
+  bluez5.roles = [ a2dp_sink a2dp_source ]
+}
+```
+
+See <https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/634> & <https://wiki.archlinux.org/title/Bluetooth_headset#Disable_PipeWire_HSP/HFP_profile> for more details.
+
 ## Mount secondary / data disk in fstab (if needed)
 
 ```bash
