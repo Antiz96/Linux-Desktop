@@ -126,6 +126,24 @@ monitor.bluez.properties = {
 
 See <https://gitlab.freedesktop.org/pipewire/wireplumber/-/issues/634> & <https://wiki.archlinux.org/title/Bluetooth_headset#Disable_PipeWire_HSP/HFP_profile> for more details.
 
+### Disable motherboard integrated bluetooth adapter (if needed)
+
+My current motherboard as a built-in bluetooth adapter which doesn't work well and produces audio stuttering when connecting a headset to it.  
+As such, I disable it in favor of my Asus BT 500 (which is apparently much more reliable):
+
+```bash
+echo 0 | sudo tee /sys/bus/usb/devices/6-8/authorized # Disable built-in bt adapter right now
+sudo vim /etc/udev/rules.d/99-disable-onboard-bluetooth.rules # Udev rule to make it persistent across reboot
+```
+
+```text
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0bda", ATTR{idProduct}=="b850", ATTR{authorized}="0"
+```
+
+```bash
+sudo udevadm control --reload-rules
+```
+
 ## Mount secondary / data disk in fstab (if needed)
 
 ```bash
