@@ -97,7 +97,6 @@ vim ~/.config/pipewire/pipewire-pulse.conf.d/switch-on-connect.conf
 
 ```text
 pulse.cmd = [
-    { cmd = "load-module" args = "module-always-sink" flags = [ ] }
     { cmd = "load-module" args = "module-switch-on-connect" }
 ]
 ```
