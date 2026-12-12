@@ -335,6 +335,13 @@ sudo apparmor_parser -r /etc/apparmor.d/firejail-default
 sudo firecfg
 ```
 
+- AppArmor config
+
+```bash
+sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/AppArmor/wg-quick -o /etc/apparmor.d/local/wg-quick
+sudo apparmor_parser -r /etc/apparmor.d/wg-quick
+```
+
 - System-backup script and systemd units
 
 ```bash
