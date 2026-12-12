@@ -1,0 +1,9 @@
+# Allow paths in my Documents folder
+/home/antiz/Documents/Wireguard/** r,
+
+# Run these helpers under the wg-quick parent profile
+file ix /usr/bin/sysctl,
+file ix /usr/bin/nft,
+
+# Permit reading and setting the WireGuard routing sysctl
+file rw /proc/sys/net/ipv4/conf/all/src_valid_mark,
