@@ -338,7 +338,8 @@ sudo firecfg
 - AppArmor config
 
 ```bash
-sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/AppArmor/wg-quick -o /etc/apparmor.d/local/wg-quick
+sudo curl https://raw.githubusercontent.com/Antiz96/Linux-Desktop/main/Dotfiles/AppArmor/wg-quick -o /tmp/wg-quick # AppArmor doesn't allow curl to write files in /etc/apparmor.d directly
+sudo mv /tmp/wg-quick /etc/apparmor.d/local/wg-quick
 sudo apparmor_parser -r /etc/apparmor.d/wg-quick
 ```
 
