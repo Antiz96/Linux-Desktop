@@ -12,7 +12,7 @@ start = [ "launcher", "workspaces", "taskbar" ]
 thickness = 25
 
     [bar.default.dead_zone.actions]
-    left = "panel-toggle control-center home"
+    left = "none"
 
 [bluetooth]
 connect_when_enabled = true
@@ -82,8 +82,8 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
 [location]
 custom_schedule = true
-sunrise = "08:30"
-sunset = "22:30"
+sunrise = "08:00"
+sunset = "22:00"
 
 [lockscreen]
 blur_intensity = 0.0
