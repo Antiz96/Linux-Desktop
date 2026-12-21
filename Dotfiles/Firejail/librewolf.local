@@ -1,3 +1,4 @@
-# Whitelist manora directory in RUNUSER dir (`$XDG_RUNTIME_DIR`)
+# Create and whitelist manora directory in RUNUSER dir (`$XDG_RUNTIME_DIR`)
 # This is required to open PDF files written by manora
+mkdir ${RUNUSER}/manora
 whitelist ${RUNUSER}/manora
