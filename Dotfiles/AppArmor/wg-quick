@@ -7,3 +7,6 @@ file ix /usr/bin/nft,
 
 # Permit reading and setting the WireGuard routing sysctl
 file rw /proc/sys/net/ipv4/conf/all/src_valid_mark,
+
+# Allow to connect to systemd-resolved socket
+/run/systemd/resolve/io.systemd.Resolve rw,
