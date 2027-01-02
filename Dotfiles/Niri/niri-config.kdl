@@ -99,6 +99,7 @@ binds {
     Mod+T { spawn "alacritty"; }
     Mod+E { spawn "luciole"; }
     Mod+N { spawn "mousepad"; }
+    Mod+C { spawn "gnome-calculator"; }
     Mod+B { spawn "librewolf"; }
     Mod+P { spawn-sh "noctalia msg screenshot-region"; }
     Mod+A { spawn-sh "noctalia msg panel-toggle launcher"; }
